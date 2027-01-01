@@ -71,9 +71,10 @@ footer{color:var(--soft);font-size:14px;padding-block:6px 40px}
 <footer class="in">Details come from each employer's posting and can change, so check the official page before you apply. I'm not affiliated with these employers. Listings last checked <span id="chk"></span>.</footer>
 <script>{
 // To update: edit JOBS, VIDEOS and CHECKED. "end" is the deadline with its time zone; past ones move to Closed by themselves.
-const CHECKED='December 31, 2026';
+const CHECKED='January 1, 2027';
 const T='https://www.tiktok.com/@mikesuperville/video/',TW='https://www.teamworkonline.com/';
 const JOBS=[
+{n:"Sports Reference",r:"Marketing and data internships",f:"Remote from 20 states. $23.50/hr",u:"https://sports-reference-llc.breezy.hr/p/f5824de89c71-sports-reference-2027-summer-internship",t:'pending',end:"2027-01-10T23:59:00-05:00",d:"Jan 10"},
 {n:'Nike',r:'Design internships: footwear, apparel, graphics',f:'Beaverton, OR. For final-year design students. Paid, 10 weeks',u:'https://careers.nike.com/jobs?keyword=design%20internship',t:'7725512089250303245'},
 {n:'New York Islanders',r:'IslesU summer internship',f:'Floral Park, NY, hybrid. Recent grads can apply',u:TW+'hockey-jobs/new-york-islanders/new-york-islanders/intern-islesu-summer-2027-2203641',t:'7724889901476400398',end:'2027-01-15T23:59:00-05:00',d:'Jan 15'},
 {n:'Under Armour',r:'Rookie Program, summer 2027',f:'Baltimore, MD. 16 listings when I posted, relocation help',u:'https://careers.underarmour.com/search/?q=2027+summer+internship',t:'7724507534987496734'},
@@ -103,9 +104,9 @@ const JOBS=[
 const VIDEOS=[['Who Really Gets Paid in Sports? 10 stories','12 minutes','https://youtu.be/PL68u9Rk3HU','2026-12-31T18:05:00-05:00'],['Your Team\u2019s Local TV Channel and the MLB Lockout','Short','https://youtube.com/shorts/YQJuubW0QbI'],['20 Wins and Still a $30M Jersey Patch','Short','https://youtube.com/shorts/U0ndD1aQNQY'],['The PWHL Just Landed National TV','Short','https://youtube.com/shorts/NqPt6utrz0I'],['This Brand-New Team Sold Out Its First Game','Short','https://youtube.com/shorts/_uYxIhbJ5YQ']];
 const $=i=>document.getElementById(i),now=Date.now(),end=j=>j.end?Date.parse(j.end):Infinity,done=j=>j.shut||end(j)<now;
 const open=JOBS.filter(j=>!done(j)).sort((a,b)=>end(a)===end(b)?0:end(a)-end(b)),A=' target="_blank" rel="noopener"';
-$('open').innerHTML=open.map(j=>{const days=(end(j)-now)/864e5;return `<li><a class="job" href="${j.u}"${A}><b>${j.n}</b><span>${j.r.replace('&','&amp;')}</span><small>${j.f}</small></a><a class="go" href="${j.u}"${A} aria-label="${j.go||'Apply'}: ${j.n}">${j.go||'Apply'}</a><div class="meta"><span class="when${days<11?' soon':''}">${j.end?'Closes '+j.d:j.d||'No deadline listed'}</span><a href="${T+j.t}"${A}>See my post</a></div></li>`}).join('');
+$('open').innerHTML=open.map(j=>{const days=(end(j)-now)/864e5;return `<li><a class="job" href="${j.u}"${A}><b>${j.n}</b><span>${j.r.replace('&','&amp;')}</span><small>${j.f}</small></a><a class="go" href="${j.u}"${A} aria-label="${j.go||'Apply'}: ${j.n}">${j.go||'Apply'}</a><div class="meta"><span class="when${days<11?' soon':''}">${j.end?'Closes '+j.d:j.d||'No deadline listed'}</span>${j.t==='pending'?'':`<a href="${T+j.t}"${A}>See my post</a>`}</div></li>`}).join('');
 const row=(a,b,u)=>`<li><a href="${u}"${A}>${a}<em>${b}</em></a></li>`;
 $('vids').innerHTML=VIDEOS.filter(v=>!v[3]||Date.parse(v[3])<now).map(v=>row(v[0],v[1],v[2])).join('');
-$('closed').innerHTML=JOBS.filter(done).map(j=>row(j.n,j.r.replace('&','&amp;'),T+j.t)).join('');
+$('closed').innerHTML=JOBS.filter(j=>done(j)&&j.t!=='pending').map(j=>row(j.n,j.r.replace('&','&amp;'),T+j.t)).join('');
 $('chk').textContent=CHECKED;
 }</script></body></html>
